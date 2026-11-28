@@ -1,0 +1,700 @@
+/* =========================================================
+   Body Scent — shared theme
+   Premium · minimal · cream & bronze
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500&display=swap");
+
+:root {
+  /* Base palette */
+  --white: #fdfcfa;
+  --cream: #f5f0e8;
+  --cream-deep: #ebe3d6;
+  --beige: #8a7660;
+  --beige-dark: #4a3f33;
+  --ink: #2b241d;
+
+  /* Accent: soft gold / bronze */
+  --accent: #a98a58;
+  --accent-dark: #86693a;
+
+  /* Mood dots (small touches only) */
+  --mood-fresh: #2f5d46;
+  --mood-sweet: #7a5c9e;
+  --mood-confident: #3e4f63;
+  --mood-romance: #b86b6b;
+
+  /* Lines */
+  --line: rgba(74, 63, 51, 0.28);
+  --line-soft: rgba(74, 63, 51, 0.14);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-serif: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 7rem;
+
+  --container: 1120px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--beige-dark);
+}
+
+.muted {
+  color: var(--beige);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.section {
+  padding: var(--space-6) 0;
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.page-title {
+  padding: var(--space-5) 0 var(--space-4);
+  text-align: center;
+}
+
+.page-title h1 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: var(--space-2);
+}
+
+.page-title h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 48px;
+  height: 1px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+/* ---------- Header / nav (optional, for all pages) ---------- */
+.site-header {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--white);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--space-4);
+  font-size: 0.95rem;
+}
+
+.site-nav a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Buttons (thin outline) ---------- */
+.btn,
+button.btn,
+.filter-btn,
+.order-btn {
+  display: inline-block;
+  padding: 0.85rem 2.4rem;
+  background: transparent;
+  color: var(--beige-dark);
+  border: 1px solid var(--beige-dark);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn:hover,
+.order-btn:hover {
+  background: var(--beige-dark);
+  color: var(--cream);
+}
+
+.btn--accent {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+}
+
+.btn--accent:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--white);
+}
+
+/* ---------- Mood dots ---------- */
+.mood-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.mood-fresh,
+[data-mood="fresh"] {
+  --mood: var(--mood-fresh);
+}
+.mood-sweet,
+[data-mood="sweet"] {
+  --mood: var(--mood-sweet);
+}
+.mood-confident,
+[data-mood="confident"] {
+  --mood: var(--mood-confident);
+}
+.mood-romance,
+[data-mood="romance"] {
+  --mood: var(--mood-romance);
+}
+
+.mood-dot[class*="mood-"],
+[data-mood] .mood-dot {
+  background: var(--mood, var(--accent));
+}
+
+/* Short mood-colored line under a heading */
+.mood-line {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: var(--space-1) 0 var(--space-2);
+  background: var(--mood, var(--accent));
+}
+
+/* ---------- Home: hero ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+
+.hero-inner {
+  max-width: 820px;
+}
+
+.hero h1 {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(1.7rem, 4.2vw, 3rem);
+  line-height: 1.6;
+}
+
+.hero .brand-name {
+  display: block;
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  color: var(--accent-dark);
+}
+
+/* ---------- Home: mood cards ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.mood-card {
+  display: block;
+  padding: var(--space-4) var(--space-3);
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.mood-card:hover {
+  border-color: var(--line);
+}
+
+.mood-card h3 {
+  margin-bottom: var(--space-1);
+}
+
+.mood-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--beige);
+}
+
+/* ---------- Product page: filter bar ---------- */
+#filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filter-btn {
+  padding: 0.6rem 1.6rem;
+  border-color: var(--line);
+  font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+  border-color: var(--beige-dark);
+}
+
+.filter-btn.active,
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+  box-shadow: inset 0 -1px 0 var(--accent-dark);
+}
+
+/* ---------- Product page: grid + card ---------- */
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4) var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  transition: border-color 0.3s ease;
+}
+
+.product-card:hover {
+  border-color: var(--line);
+}
+
+.product-card .product-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+.product-card .product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+.product-card .product-mood {
+  margin-bottom: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--beige);
+}
+
+.product-card h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.2rem;
+}
+
+.product-card .product-size {
+  margin-bottom: var(--space-2);
+  font-size: 0.88rem;
+  color: var(--beige);
+}
+
+.product-card .product-desc {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--beige-dark);
+}
+
+.product-card .product-price {
+  margin: var(--space-2) 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent-dark);
+}
+
+.product-card .order-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: var(--space-5) 0;
+  text-align: center;
+  color: var(--beige);
+}
+
+/* ---------- Order form ---------- */
+.form-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-bottom: var(--space-6);
+}
+
+#orderForm .field {
+  margin-bottom: var(--space-3);
+}
+
+#orderForm label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--beige-dark);
+}
+
+#orderForm input,
+#orderForm textarea,
+#orderForm select {
+  width: 100%;
+  padding: 0.8rem 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 300;
+  transition: border-color 0.3s ease;
+}
+
+#orderForm textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#orderForm input:focus,
+#orderForm textarea:focus,
+#orderForm select:focus {
+  outline: none;
+  border-bottom-color: var(--accent-dark);
+}
+
+#orderForm input[readonly] {
+  color: var(--beige-dark);
+}
+
+#orderForm button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-4);
+  padding: 1rem 2.4rem;
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-dark);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#orderForm button[type="submit"]:hover {
+  background: var(--accent-dark);
+  color: var(--white);
+}
+
+#orderForm button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.form-message {
+  margin-top: var(--space-3);
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--beige-dark);
+}
+
+.form-message.error {
+  color: var(--mood-romance);
+}
+
+/* ---------- Thank-you page ---------- */
+.thankyou {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+}
+
+.thankyou h1 {
+  margin-bottom: var(--space-3);
+}
+
+.thankyou p {
+  max-width: 460px;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-serif);
+  color: var(--beige-dark);
+}
+
+/* ---------- Admin table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  padding-bottom: var(--space-6);
+  -webkit-overflow-scrolling: touch;
+}
+
+#ordersTable {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+#ordersTable th,
+#ordersTable td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+#ordersTable thead th {
+  border-bottom: 1px solid var(--accent);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--beige-dark);
+  white-space: nowrap;
+}
+
+#ordersTable tbody tr:hover {
+  background: var(--cream);
+}
+
+#ordersTable td:nth-child(5),
+#ordersTable th:nth-child(5) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--beige);
+}
+
+.site-footer .brand {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--beige-dark);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-5: 3rem;
+    --space-6: 4.5rem;
+  }
+
+  body {
+    font-size: 0.97rem;
+  }
+
+  .site-header .container {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .site-nav {
+    gap: var(--space-3);
+  }
+
+  .hero h1 {
+    line-height: 1.7;
+  }
+
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #filter-bar {
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1.1rem;
+  }
+
+  #product-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .product-card .product-body {
+    padding: var(--space-2);
+  }
+
+  .product-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .product-card .product-desc {
+    display: none;
+  }
+
+  .product-card .order-btn {
+    padding: 0.7rem 0.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  #product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card .product-desc {
+    display: block;
+  }
+}
